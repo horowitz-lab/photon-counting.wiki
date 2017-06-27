@@ -26,4 +26,29 @@ pyuic(num) -x filename1.ui -o filename2.py
 
 Those with experience in coding are no strangers to running into syntax issues that prevent them from running programs, and these can be particularly pernicious when trying to properly access one Python file containing GUI code from another. This section goes over the correct way to format the code necessary to do this and explains the process.
 
-As an example, suppose you have two files you want to work with: GUI.py (the converted source code of your QtDesigner project) and main.py, the "regular" program that you're planning to access it with. If you want to properly access 
+As an example, suppose you have two files you want to work with: GUI.py (the converted source code of your QtDesigner project) and main.py, the "regular" program that you're planning to access it with. The first thing to do is to have certain import statements at the beginning of your code:
+
+from PyQt(num) import QtWidgets
+import sys
+import GUI
+
+Note that your GUI code file is imported using its filename before the .py extension.
+
+To load the GUI you must use it as the parent of a new class in your main.py file:
+
+class MainApp(GUI.Ui_form)
+
+MainApp is the name of your new child class, and Ui_form is the class of its parent GUI.py. The latter can be directly found as the main class of your GUI from its source code. 
+
+As mentioned in the previous section, using -x before your .ui filename in a pyuic command generates additional code at the end of your .py converted code so it can be used with other Python projects. That code looks something like this:
+
+if __name__ == "__main__":
+    import sys
+    app = QtWidgets.QApplication(sys.argv)
+    Form = QtWidgets.QWidget()
+    ui = Ui_Form()
+    ui.setupUi(Form)
+    Form.show()
+    sys.exit(app.exec_())
+
+Here Form.show 
