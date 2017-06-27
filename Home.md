@@ -42,15 +42,13 @@ MainApp is the name of your new child class, and Ui_form is the class of its par
 
 As mentioned in the previous section, using -x before your .ui filename in a pyuic command generates additional code at the end of your .py converted code so it can be used with other Python projects. That code looks something like this:
 
-if __name__ == "__main__":  
-
-    import sys  
-
-    app = QtWidgets.QApplication(sys.argv)
-    Form = QtWidgets.QWidget()
-    ui = Ui_Form()
-    ui.setupUi(Form)
-    Form.show()
-    sys.exit(app.exec_())
+    if __name__ == "__main__":  
+        import sys  
+        app = QtWidgets.QApplication(sys.argv)
+        Form = QtWidgets.QWidget()
+        ui = Ui_Form()
+        ui.setupUi(Form)
+        Form.show()
+        sys.exit(app.exec_())
 
 Here Form.show 
