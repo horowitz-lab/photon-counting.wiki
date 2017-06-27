@@ -1,3 +1,6 @@
+Welcome to the photon-counting wiki!
+HIHIHIHI :):):):) - Fu & Ho
+
 # Working with Code
 
 ## Packages Used
@@ -19,5 +22,7 @@ pyuic(num) -x filename1.ui -o filename2.py
 
 Here **pyuic5** accesses Python's internal ui-py conversion package, and the (num) is for whatever version of PyQt you are using (ours was 5). **-x** generates additional code at the end of your .ui file that will allow it to be properly displayed when it is implemented into your other Python code (see the ______ section for more information). **filename1.ui** is the exact name of the .ui file you want to convert. **-o** is for "output" and goes in front of **filename2.py**, which will name your newly-converted file whatever comes before the .py extension.
 
-Welcome to the photon-counting wiki!
-HIHIHIHI :):):):) - Fu & Ho
+## Using Python GUI Source Code with Other Projects
+
+Those with experience in coding are no strangers to running into syntax issues that prevent them from running programs, and these can be particularly pernicious when trying to properly access one Python file containing GUI code from another. This section goes over the correct way to format the code necessary to do this and explains the process.
+
