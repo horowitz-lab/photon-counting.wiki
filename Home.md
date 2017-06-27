@@ -1,2 +1,23 @@
+# Working with Code
+
+## Packages Used
+
+Our code was made using the Python packages PyQt5, PyQtGraph, and NumPy, which were implemented in the SPyDEr IDE that came with Anaconda. It was visually designed using QtDesigner, which also came with Anaconda.
+
+### Using QtDesigner Files with Python
+
+QtDesigner is a GUI-based GUI designer (go figure). As such, it is entirely visual: after selecting a particular QWidget class to as your main GUI frame, you can drag and drop widgets of your choice into it, resize and rearrange those widgets, and even edit their parameters (size, formatting, signals & slots, etc.) using drop-down menus. The advantage in using this program to design GUIs is the luxury of having to traditionally code the layout of a GUI with different lines isolating increasingly more specific parameters. Even better, **QtDesigner generates this kind of source code for your project!!** While QtDesigner projects are saved as .ui files (and their source code is in XML when previewed in the application), they can be simply converted to Python code to use with other projects.
+
+Converting a file is simple enough:
+
+1. Save your project. It should save as a .ui file by default.
+2. Start up your favorite Python IDE (we used SPyDEr, as mentioned above) and open up a new terminal.
+3. Use cd commands in the terminal to make sure Python is accessing the directory you want the converted code to be stored in.
+4. Enter the following command into the terminal:
+
+pyuic(num) -x filename1.ui -o filename2.py
+
+Here **pyuic5** accesses Python's internal ui-py conversion package, and the (num) is for whatever version of PyQt you are using (ours was 5). **-x** generates additional code at the end of your .ui file that will allow it to be properly displayed when it is implemented into your other Python code (see the ______ section for more information). **filename1.ui** is the exact name of the .ui file you want to convert. **-o** is for "output" and goes in front of **filename2.py**, which will name your newly-converted file whatever comes before the .py extension.
+
 Welcome to the photon-counting wiki!
-HIHIHIHI :):):):)
+HIHIHIHI :):):):) - Fu & Ho
