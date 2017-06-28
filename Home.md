@@ -18,7 +18,7 @@ Converting a file is easy and only requires a few steps:
 3. Use cd commands in the terminal to make sure Python is accessing the directory you want the converted code to be stored in.
 4. Enter the following command into the terminal:
 
-pyuic(num) -x filename1.ui -o filename2.py
+    pyuic(num) -x filename1.ui -o filename2.py
 
 **pyuic5** accesses Python's internal ui-py conversion package, and the (num) is for whatever version of PyQt you are using (ours was 5). **-x** generates additional code at the end of your .ui file that will allow it to be properly displayed when it is implemented into your other Python code (see the ______ section for more information). **filename1.ui** is the exact name of the .ui file you want to convert. **-o** is for "output" and goes in front of **filename2.py**, which will name your newly-converted file whatever comes before the .py extension.
 
@@ -51,4 +51,4 @@ As mentioned in the previous section, using -x before your .ui filename in a pyu
         Form.show()
         sys.exit(app.exec_())
 
-Here Form.show 
+Here **Form.show()** is the command that actually displays the GUI on the screen and refers to the new QWidget created three lines above it, which is explicitly called Form. **setupUi** creates this form within Ui_Form, which is the name of the auto-generated class from QtDesigner. It is also possible to simply include a Form.show() line somewhere in the **__init__()** statement of a class if you so choose provided the proper name is used.
