@@ -9,9 +9,9 @@ Our code was made using the Python packages PyQt5, PyQtGraph, and NumPy, which w
 
 ### Using QtDesigner Files with Python
 
-QtDesigner is a GUI-based GUI designer (go figure). As such, it is entirely visual: after selecting a particular QWidget class to as your main GUI frame, you can drag and drop widgets of your choice into it, resize and rearrange those widgets, and even edit their parameters (size, formatting, signals & slots, etc.) using drop-down menus. The advantage in using this program to design GUIs is the luxury of having to traditionally code the layout of a GUI with different lines isolating increasingly more specific parameters. Even better, **QtDesigner generates this kind of source code for your project!!** While QtDesigner projects are saved as .ui files (and their source code is in XML when previewed in the application), they can be simply converted to Python code to use with other projects.
+QtDesigner is a GUI-based GUI designer (go figure). As such, it is entirely visual: after selecting a particular QWidget class to as your main GUI frame, you can drag and drop widgets of your choice into it, resize and rearrange those widgets, and even edit their parameters (size, formatting, signals & slots, etc.) using drop-down menus. The advantage in using this program to design GUIs is the luxury of having to traditionally code the layout of a GUI with different lines isolating increasingly more specific parameters. Even better, **QtDesigner generates this automatically as source code for your project!!** While QtDesigner projects are saved as .ui files (and their source code is in XML when previewed in the application), they can be simply converted to Python code to use with other projects.
 
-Converting a file is simple enough:
+Converting a file is easy and only requires a few steps:
 
 1. Save your project. It should save as a .ui file by default.
 2. Start up your favorite Python IDE (we used SPyDEr, as mentioned above) and open up a new terminal.
@@ -36,7 +36,7 @@ Note that your GUI code file is imported using its filename before the .py exten
 
 To load the GUI you must use it as the parent of a new class in your main.py file:
 
-class MainApp(GUI.Ui_form)
+    class MainApp(GUI.Ui_form)
 
 MainApp is the name of your new child class, and Ui_form is the class of its parent GUI.py. The latter can be directly found as the main class of your GUI from its source code. 
 
