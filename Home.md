@@ -5,7 +5,17 @@ HIHIHIHI :):):):) - Fu & Ho
 
 ## Packages Used
 
-Our code was made using the Python packages PyQt5, PyQtGraph, and NumPy, which were implemented in the SPyDEr IDE that came with Anaconda. It was visually designed using QtDesigner, which also came with Anaconda.
+Our code was made in Python using the following imported modules:
+
+* datetime
+* numpy
+* os
+* PyQt5 (QtWidgets & QtCore)
+* sys
+* time
+* visa
+
+Our GUI was visually created using QtDesigner which was included with our version of Anaconda.
 
 ### Using QtDesigner Files with Python
 
@@ -52,3 +62,10 @@ As mentioned in the previous section, using -x before your .ui filename in a pyu
         sys.exit(app.exec_())
 
 Here **Form.show()** is the command that actually displays the GUI on the screen and refers to the new QWidget created three lines above it, which is explicitly called Form. **setupUi** creates this form within Ui_Form, which is the name of the auto-generated class from QtDesigner. It is also possible to simply include a Form.show() line somewhere in the **__init__()** statement of a class if you so choose provided the proper name is used.
+
+## Connectivity
+
+### Using GPIB
+
+Having tried connecting to the SR400 both through its GPIB and its serial RS-232 ports, we recommend using GPIB. The main reason for this is that GPIB connections are far more stable than serial ones; the volatility of serial ports' switching behavior can lead what was an active connection with an available port to fail without warning as the port suddenly becomes inaccessible. There is also an advantage to GPIB when troubleshooting code, as unlike with serial connectivity the kernel of the Python console used does not need to be reset every time the GUI window is closed down and the code restarted.
+
