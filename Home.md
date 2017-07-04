@@ -19,7 +19,7 @@ Our GUI was visually created using QtDesigner which was included with our versio
 
 ### Using QtDesigner Files with Python
 
-  QtDesigner is a GUI-based GUI designer (go figure). As such, it is entirely visual: after selecting a particular QWidget class to as your main GUI frame, you can drag and drop widgets of your choice into it, resize and rearrange those widgets, and even edit their parameters (size, formatting, signals & slots, etc.) using drop-down menus. The advantage in using this program to design GUIs is the luxury of having to traditionally code the layout of a GUI with different lines isolating increasingly more specific parameters. Even better, **QtDesigner generates this automatically as source code for your project!!** While QtDesigner projects are saved as .ui files (and their source code is in XML when previewed in the application), they can be simply converted to Python code to use with other projects.
+QtDesigner is a GUI-based GUI designer (go figure). As such, it is entirely visual: after selecting a particular QWidget class to as your main GUI frame, you can drag and drop widgets of your choice into it, resize and rearrange those widgets, and even edit their parameters (size, formatting, signals & slots, etc.) using drop-down menus. The advantage in using this program to design GUIs is the luxury of having to traditionally code the layout of a GUI with different lines isolating increasingly more specific parameters. Even better, **QtDesigner generates this automatically as source code for your project!!** While QtDesigner projects are saved as .ui files (and their source code is in XML when previewed in the application), they can be simply converted to Python code to use with other projects.
 
 Converting a file is easy and only requires a few steps:
 
@@ -88,3 +88,7 @@ PyVisa is a package used to connect Python code to external devices with differe
 Here **ResourceManager()** creates an access point to the shared VISA library which links devices with different connection types to driver software. Once this is created, **list_resources()** displays all available devices to connect to in the library. However, if you want to actually see this list in a command window, you must put it within a **print()** command like any other variable in Python.
 
 The second paragraph of code in the example was our way of having the computer automatically find the GPIB port to connect to. It simply searches for the word "GPIB" at the start of each instrument in list_resources() (which would correspond to an index of 0) as PyVISA formats these instruments with their connection types at the beginning of their names. Lastly, once the correct port has been chosen, it must be formally connected to by calling it as a parameter in your ResourceManager object's **open_resource()** function. The timeout in the last line simply gives the device a maximum time limit (in milliseconds) to complete tasks sent to it from the program.
+
+###Using a Serial Port
+
+As mentioned in the previous sub-section, using a serial connection is not recommended for stability reasons. Establishing it takes more work 
