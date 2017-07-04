@@ -69,4 +69,22 @@ Here **Form.show()** is the command that actually displays the GUI on the screen
 
 Having tried connecting to the SR400 both through its GPIB and its serial RS-232 ports, we recommend using GPIB. The main reason for this is that GPIB connections are far more stable than serial ones; the volatility of serial ports' switching behavior can lead what was an active connection with an available port to fail without warning as the port suddenly becomes inaccessible. There is also an advantage to GPIB when troubleshooting code, as unlike with serial connectivity the kernel of the Python console used does not need to be reset every time the GUI window is closed down and the code restarted.
 
-To connect to the SR400 through GPIB you will need a GPIB-to-USB adapter, the PyVisa packaged installed (see "visa" in "Packages Used"; can be pip installed), and a "driver" program (used to connect computers with external hardware) which can be downloaded [here](http://sine.ni.com/psp/app/doc/p/id/psp-356/lang/en).
+To connect to the SR400 through GPIB you will need a GPIB-to-USB adapter, the PyVisa packaged installed (see "visa" in "Packages Used", which can be pip installed), and a "driver" program (used to connect computers with external hardware) which can be downloaded [here](http://sine.ni.com/psp/app/doc/p/id/psp-356/lang/en). (Note that this program only needs to be installed rather than opened for GPIB connectivity).
+
+PyVisa is a package used to connect Python code to external devices with different connection ports, including GPIB, Ethernet, and VXi among others, and using it within your program is mostly uniform for all accepted connection types. An example of this code from our program **Photon Counter Code.py** can be seen below:
+
+    rm = visa.ResourceManager()
+    instList = rm.list_resources()
+    print(instList)
+
+    GPIBName = ''
+    for instr in instList:
+    if instr.find('GPIB') == 0:
+        GPIBName = instr
+
+    sr400 = rm.open_resource(GPIBName)
+    sr400.timeout = 1000
+
+Here **ResourceManager()** creates an access point to the shared VISA library which links devices with different connection types to driver software. Once this is created, **list_resources()** displays all available devices to connect to in the library. However, if you want to actually see this list in a command window, you must put it within a **print()** command like any other variable in Python.
+
+The second paragraph of code in the example was our way of having the computer automatically find the GPIB port to connect to. It simply searches for the word "GPIB" at the start of each instrument in list_resources() (which would correspond to an index of 0) as PyVISA formats these instruments with their connection types at the beginning of their names. Lastly, once the correct port has been chosen, it must be formally connected to by calling it as a parameter in your ResourceManager object's **open_resource()** function. The timeout in the last line simply gives the device a maximum time limit (in milliseconds) to complete tasks sent to it from the program.
