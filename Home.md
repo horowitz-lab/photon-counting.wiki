@@ -71,7 +71,7 @@ Having tried connecting to the SR400 both through its GPIB and its serial RS-232
 
 To connect to the SR400 through GPIB you will need a GPIB-to-USB adapter, the PyVisa packaged installed (see "visa" in "Packages Used", which can be pip installed), and a "driver" program (used to connect computers with external hardware) which can be downloaded [here](http://sine.ni.com/psp/app/doc/p/id/psp-356/lang/en). (Note that this program only needs to be installed rather than opened for GPIB connectivity).
 
-PyVisa is a package used to connect Python code to external devices with different connection ports, including GPIB, Ethernet, and VXi among others, and using it within your program is mostly uniform for all accepted connection types. An example of this code from our program **Photon Counter Code.py** can be seen below:
+PyVisa is a package used to connect Python code to external devices with different connection ports, including GPIB, Ethernet, and VXI among others, and using it within your program is mostly uniform for all accepted connection types. An example of this code from our program **Photon Counter Code.py** can be seen below:
 
     rm = visa.ResourceManager()
     instList = rm.list_resources()
@@ -89,6 +89,6 @@ Here **ResourceManager()** creates an access point to the shared VISA library wh
 
 The second paragraph of code in the example was our way of having the computer automatically find the GPIB port to connect to. It simply searches for the word "GPIB" at the start of each instrument in list_resources() (which would correspond to an index of 0) as PyVISA formats these instruments with their connection types at the beginning of their names. Lastly, once the correct port has been chosen, it must be formally connected to by calling it as a parameter in your ResourceManager object's **open_resource()** function. The timeout in the last line simply gives the device a maximum time limit (in milliseconds) to complete tasks sent to it from the program.
 
-###Using a Serial Port
+### Using a Serial Port
 
-As mentioned in the previous sub-section, using a serial connection is not recommended for stability reasons. Establishing it takes more work 
+As mentioned in the previous sub-section, using a serial connection is not recommended for stability reasons. Establishing it takes more work than using PyVISA for GPIB, 
