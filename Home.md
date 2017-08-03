@@ -25,7 +25,7 @@ Converting a file is easy and only requires a few steps:
 
 1. Save your project. It should save as a .ui file by default.
 2. Start up your favorite Python IDE (we used SPyDEr, as mentioned above) and open up a new terminal.
-3. Use cd commands in the terminal to make sure Python is accessing the directory you want the converted code to be stored in.
+3. Use cd commands in the terminal to make sure Python is accessing the directory you want the converted code to be stored in. Note that cd commands only need the next step in the path you're on rather than the entirety of the path up to that point (e.g. if Folder_3 is in Folder_2 which is in Folder_1 and your current directory is Folder_2, you would write cd Folder_3, not cd Folder_1/Folder_2/Folder_3).
 4. Enter the following command into the terminal:
 
     pyuic(num) -x filename1.ui -o filename2.py
