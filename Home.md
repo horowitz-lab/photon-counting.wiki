@@ -1,5 +1,4 @@
-Welcome to the photon-counting wiki!
-HIHIHIHI :):):):) - Fu & Ho
+Welcome to the photon-counting wiki! - Mikel Zemborain, Fuming Qiu, Houghton Yonge
 
 # Working with Code
 
@@ -12,14 +11,19 @@ Our code was made in Python using the following imported modules:
 * os
 * PyQt5 (QtWidgets & QtCore)
 * sys
-* time
+* datetime
 * visa
+* serial
 
 Our GUI was visually created using QtDesigner which was included with our version of Anaconda.
 
 ### Using QtDesigner Files with Python
 
-QtDesigner is a GUI-based GUI designer (go figure). As such, it is entirely visual: after selecting a particular QWidget class to as your main GUI frame, you can drag and drop widgets of your choice into it, resize and rearrange those widgets, and even edit their parameters (size, formatting, signals & slots, etc.) using drop-down menus. The advantage in using this program to design GUIs is the luxury of having to traditionally code the layout of a GUI with different lines isolating increasingly more specific parameters. Even better, **QtDesigner generates this automatically as source code for your project!!** While QtDesigner projects are saved as .ui files (and their source code is in XML when previewed in the application), they can be simply converted to Python code to use with other projects.
+-QtDesigner is a GUI-based GUI designer (go figure). As such, it is entirely visual: after selecting a particular QWidget class to as your main GUI frame, you can drag and drop widgets of your choice into it, resize and rearrange those widgets, and even edit their parameters (size, formatting, signals & slots, etc.) using drop-down menus. The advantage in using this program to design GUIs is the luxury of having to traditionally code the layout of a GUI with different lines isolating increasingly more specific parameters. Even better, **QtDesigner generates this automatically as source code for your project!!
+
+-QtDesigner, However, does not allow complete freedom in formatting the widgets into your desired layout. Sometimes it is best to generate a new widget in QtDesigner, copy the widget's python code and paste it into your .GUI code, and customize the location of the widget onto your panel using gridLayout.addWidget. Learn the syntax of this function [here](https://doc.qt.io/archives/qt-4.8/qgridlayout.html).
+
+-** While QtDesigner projects are saved as .ui files (and their source code is in XML when previewed in the application), they can be simply converted to Python code to use with other projects.
 
 Converting a file is easy and only requires a few steps:
 
