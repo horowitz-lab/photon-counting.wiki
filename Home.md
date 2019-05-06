@@ -75,7 +75,7 @@ Having tried connecting to the SR400 both through its GPIB and its serial RS-232
 
 To connect to the SR400 through GPIB you will need a GPIB-to-USB adapter, the PyVisa packaged installed (see "visa" in "Packages Used", which can be pip installed), and a "driver" program (used to connect computers with external hardware) which can be downloaded [here](http://sine.ni.com/psp/app/doc/p/id/psp-356/lang/en). (Note that this program only needs to be installed rather than opened for GPIB connectivity).
 
-PyVisa is a package used to connect Python code to external devices with different connection ports, including GPIB, Ethernet, and VXI among others, and using it within your program is mostly uniform for all accepted connection types. An example of this code from our program **Photon Counter Code.py** can be seen below:
+PyVisa is a package used to connect Python code to external devices with different connection ports, including GPIB, Ethernet, and VXI among others, and using it within your program is mostly uniform for all accepted connection types. An example of this code from our program **Photon_Counter_Code._GPIB.py** can be seen below:
 
     rm = visa.ResourceManager()
     instList = rm.list_resources()
